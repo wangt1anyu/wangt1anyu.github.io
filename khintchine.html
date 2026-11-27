@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+  "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta name="generator" content="jemdoc, see http://jemdoc.jaboc.net/" />
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<link rel="stylesheet" href="jemdoc.css" type="text/css" />
+<title>The Khintchine geometry of the sphere | Tianyu Wang</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+</script>
+<script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+.blog-fig { text-align: center; margin: 1.5em 0; }
+.blog-fig img { max-width: 100%; }
+.blog-fig .caption { font-size: 90%; color: #555; margin-top: 0.4em; }
+.callout { border-left: 3px solid #527bbd; padding: 0.2em 1em; margin: 1em 0; background: #f6f8fc; }
+table.switch { border-collapse: collapse; margin: 1em auto; }
+table.switch td, table.switch th { border-bottom: 1px solid #ccc; padding: 0.25em 0.8em; text-align: center; }
+</style>
+</head>
+<body>
+
+<table summary="Table for page layout." id="tlayout">
+<tr valign="top">
+<td id="layout-menu">
+<div class="menu-category"></div>
+<div class="menu-item"><a href="index.html">Home</a></div>
+<div class="menu-item"><a href="pub_list.pdf">Papers</a></div>
+<div class="menu-item"><a href="students.html">Students</a></div>
+<div class="menu-item"><a href="teaching.html">Teaching</a></div>
+<div class="menu-item"><a href="misc.html">Misc</a></div>
+</td>
+<td id="layout-content">
+
+<div id="toptitle">
+<h1>The Khintchine geometry of the sphere</h1>
+<div id="subtitle">Between the cube and the sphere, one Rademacher sum at a time.
+Joint work with <b>Xuan Fang</b>. Paper: <a href="https://arxiv.org/abs/2608.27908">arXiv:2608.27908</a>.</div>
+</div>
+
+<p>This is my favorite project. It begins with a 50-year-old sharp inequality and ends up
+showing that the sphere has an unexpected structure: it splits into shells,
+with phase transitions between them, that measure how far the sphere is from the
+cube. This post sketches the story without the proofs.</p>
+
+<h2>1. A sharp inequality and its extremizer</h2>
+
+<p>Let $\epsilon_1,\dots,\epsilon_n$ be independent random signs. For a unit vector
+$\omega\in\mathbb{S}^{n-1}$, consider the <b>Khintchine functional</b>
+\[
+  K_n(\omega)\;=\;\mathbb{E}\Bigl|\sum_{i=1}^n \omega_i\epsilon_i\Bigr|
+  \;=\;2^{-n}\sum_{x\in\{-1,1\}^n}|\langle\omega,x\rangle| .
+\]
+In 1976 Szarek proved the sharp bound conjectured by Littlewood:
+\[
+  K_n(\omega)\;\ge\;\tfrac{1}{\sqrt2},
+\]
+with equality exactly at $\omega^*=(e_i\pm e_j)/\sqrt2$, that is, two equal
+coordinates and zeros elsewhere. On the other side, when all coordinates are small,
+the central limit theorem gives $K_n(\omega)\to\sqrt{2/\pi}\approx0.798$, the Gaussian value.</p>
+
+<p>So on the sphere $K_n$ ranges over the interval $[1/\sqrt2,\ \sqrt{2/\pi}]$. The
+low end is <i>cube-like</i>: a sum of two signs is zero half of the time. The high end
+is <i>sphere-like</i>: the sum is nearly Gaussian and rotation invariant. Our question is
+<b>how does $K_n$ get from one end to the other?</b></p>
+
+<h2>2. Two ways to look at $K_n$</h2>
+
+<p><b>The cube side.</b> $K_n$ is the support function of a convex body, the
+<i>level-one Fourier body</i> $Z_n$, made of the Chow vectors (degree-one Fourier coefficients)
+of all functions $g:\{-1,1\}^n\to[-1,1]$. Its vertices are the Chow vectors of linear threshold
+functions $\mathrm{sgn}\langle\omega,\cdot\rangle$. In this language, Szarek's inequality says that
+<b>the inradius of $Z_n$ is $1/\sqrt2$</b>, and lower bounds on $K_n$ become lower bounds on the
+Fourier weight of threshold functions.</p>
+
+<p><b>The sphere side.</b> By Cauchy's projection formula, $K_n(\omega)$ is proportional to the
+volume of the projection of the cross-polytope $B_1^n$ onto the hyperplane $\omega^\perp$.
+So Szarek's inequality also identifies the smallest hyperplane projections of $B_1^n$.</p>
+
+<h2>3. The profile: walking away from the extremizer</h2>
+
+<p>Reduce by symmetry to the chamber $\omega_1\ge\omega_2\ge\dots\ge\omega_n\ge0$ and measure the
+distance $\tau=\|\omega-\omega^*\|_2$ from Szarek's extremizer. The <b>Khintchine profile</b>
+\[
+  M_n(\tau)=\min\{K_n(\omega):\ \|\omega-\omega^*\|_2=\tau\}
+\]
+records the worst case at each distance. Write $u_m=m^{-1/2}(1,\dots,1,0,\dots,0)$ for the vector
+with $m$ equal nonzero coordinates. For even $m$ the special distances are
+$d_m=\|u_m-\omega^*\|_2=\sqrt{2-2\sqrt{2/m}}$, and we call the intervals $[d_m,d_{m+2}]$ <b>strata</b>.</p>
+
+<div class="blog-fig">
+<img src="images/khintchine_s5_scatter.jpg" alt="Scatter plot of K_6 against distance from the Szarek extremizer" />
+<div class="caption">$100{,}000$ random points of $\mathbb{S}^5$, folded into the chamber and plotted as
+$(\tau,K_6)$. Orange: the four-coordinate curve (first stratum). Red: the six-coordinate curve,
+which leaves the value $3/4$ with a vertical tangent. Green: the numerical minimum on each shell.</div>
+</div>
+
+<p>The picture is surprising. The lower edge of the cloud is not a smooth curve. It rises
+from $1/\sqrt2$, then comes back <i>down</i> to exactly $3/4$ at $\tau=d_4$, and then shoots up
+with a square-root cusp.</p>
+
+<h2>4. The first stratum: exact linear stability</h2>
+
+<div class="callout">
+<p><b>Theorem A.</b> For every $n$ and every unit $\omega$ at distance $\tau$ from $\omega^*$,
+\[
+  K_n(\omega)\;\ge\;\frac{1}{\sqrt2}+\frac{\tau}{2\sqrt2}\Bigl(\sqrt{1-\tau^2/4}-\tau\Bigr).
+\]
+For $n\ge4$ and $0\le\tau\le d_4=\sqrt{2-\sqrt2}$ this is sharp, and the minimizers are exactly the
+vectors $(r,r,s,s,0,\dots,0)$.</p>
+</div>
+
+<p>So near the extremizer the best way to move is to split the Szarek pair into two pairs. The
+bound grows linearly in $\tau$ (this is the linear stability of De, Diakonikolas and Servedio, now
+with the exact profile) and then returns to the value $3/4=K(u_4)$ at $\tau=d_4$.</p>
+
+<h2>5. A phase transition at $\tau=\sqrt{2-\sqrt2}$</h2>
+
+<div class="callout">
+<p><b>Theorem B.</b> Let $n\ge6$. Just past $d_4$ the unique minimizer becomes the six-coordinate
+vector $(r,r,r,r,s,s,0,\dots,0)$, and
+\[
+  M_n(d_4+\varepsilon)=\tfrac34+c\sqrt{\varepsilon}+O(\varepsilon),\qquad c=\tfrac38\sqrt[4]{4-2\sqrt2}.
+\]</p>
+</div>
+
+<p>The profile is real-analytic on the first stratum, but at $d_4$ it switches abruptly to a
+square-root singularity. This transition happens in the distance $\tau$, for a single fixed functional,
+and it does not depend on the dimension.</p>
+
+<h2>6. One mechanism behind both</h2>
+
+<p>Why linear at the extremizer and square-root at $u_4$? Both come from one inequality.
+Split $\omega=(u,t)$ into a head and a tail and let $p_0(u)=\mathbb{P}(\sum_i u_i\epsilon_i=0)$. Then</p>
+
+<div class="callout">
+<p><b>Szarek tail principle.</b>
+\[
+  K_n(\omega)\;\ge\;\mathbb{E}\Bigl|\sum_i u_i\epsilon_i\Bigr|+p_0(u)\,K(t)\;\ge\;\mathbb{E}\Bigl|\sum_i u_i\epsilon_i\Bigr|+p_0(u)\,\frac{\|t\|_2}{\sqrt2},
+\]
+with explicit equality cases.</p>
+</div>
+
+<p>When the head is balanced, its sum is zero with positive probability (an atom, which is a
+<i>discrete</i> feature of the cube), and on that event the tail is best spent on one Szarek pair. The size
+of that pair is fixed by the <i>spherical</i> constraint $\|\omega\|_2=1$. Near $u_m$ the tail
+satisfies $\|t\|_2^2\asymp\tau^2-d_m^2$, so the exponent is $1$ for $m=2$ and $\tfrac12$ for $m\ge4$. The
+linear stability and the square-root phase transition are the same phenomenon.</p>
+
+<h2>7. The full picture: a sawtooth</h2>
+
+<p>Numerically, every stratum $[d_m,d_{m+2}]$ is shared by exactly two explicit families: the
+<i>equal-head</i> vectors $v_m=(r,\dots,r,s,s)$, with $m$ copies of $r$, which leave $u_m$ with a
+square-root cusp, and the vectors $w_m=(r,r,t,\dots,t)$, with $m$ copies of $t$, which are a Szarek pair
+followed by a uniform tail and descend into $u_{m+2}$. We conjecture that</p>
+
+<div class="callout">
+<p><b>Full stratification conjecture.</b> On $[d_m,d_{m+2}]$,
+$\ M_n(\tau)=\min\{K_n(v_m(\tau)),\,K_n(w_m(\tau))\}$, with a single switch point $\tau_\times(m)$.</p>
+</div>
+
+<p>So the profile is a <b>sawtooth</b>: the points $u_m$ are exactly its local
+minima, the switches happen at values between $0.787$ and $0.791$, and it never reaches the Gaussian
+value $\sqrt{2/\pi}$. The switch points are explicit; for example $\tau_\times(4)=\sqrt{2-46/\sqrt{1107}}$.</p>
+
+<table class="switch">
+<tr><th>$m$</th><th>$d_m$</th><th>$\tau_\times(m)$</th><th>$M_n(\tau_\times(m))$</th><th>fraction of stratum on $v_m$</th></tr>
+<tr><td>4</td><td>0.765367</td><td>0.785773</td><td>0.789001</td><td>0.1325</td></tr>
+<tr><td>6</td><td>0.919402</td><td>0.924277</td><td>0.787025</td><td>0.0605</td></tr>
+<tr><td>8</td><td>1.000000</td><td>1.001770</td><td>0.786921</td><td>0.0344</td></tr>
+<tr><td>10</td><td>1.051462</td><td>1.052269</td><td>0.787454</td><td>0.0221</td></tr>
+<tr><td>12</td><td>1.087889</td><td>1.088314</td><td>0.788152</td><td>0.0154</td></tr>
+</table>
+
+<p>What we can prove:</p>
+<ul>
+<li>The conjecture holds on the <b>whole second stratum</b> $[d_4,d_6]$ for every $n\ge6$, so it holds on
+$[0,d_6]$ in every dimension. The proof uses a sign-aware AM&ndash;GM bound for the characteristic function
+that keeps the largest coordinates exact, together with finite, rigorous interval-arithmetic certificates.</li>
+<li>For $4\le n\le10$ the conjectured value of $M_n$ holds on the <b>entire range</b>. This is an exact
+computer-assisted check: an <i>edge principle</i> shows that only rays and two-dimensional cells of the
+hyperplane arrangement $\{x^\perp: x\in\{-1,1\}^n\}$ matter, and for $n=10$ there are $11{,}292{,}584$
+such cells.</li>
+</ul>
+
+<h2>8. An application to threshold functions</h2>
+
+<p>For a Boolean function $f$, let $\mathbf{W}^{\le1}[f]$ be its Fourier weight on degrees $0$ and $1$.
+Benjamini, Kalai and Schramm conjectured that every linear threshold function satisfies
+$\mathbf{W}^{\le1}[f]\ge2/\pi$, the value attained in the Gaussian limit. The classical bound is $1/2$.
+Using the fact that $K_n\ge3/4$ for every vector at distance at least $d_4$ from $\omega^*$, we get</p>
+
+<div class="callout">
+<p><b>Theorem.</b> Every Boolean linear threshold function satisfies $\ \mathbf{W}^{\le1}[f]\ge\tfrac9{16}$.</p>
+</div>
+
+
+
+<h2>9. Open questions</h2>
+<ul>
+<li>Prove the full stratification conjecture on the strata $[d_m,d_{m+2}]$ for $m\ge6$.</li>
+<li>Do other sharp inequalities have a similar geometry? Natural candidates are Ball's cube slicing
+inequality and the $L_p$ Khintchine inequalities.</li>
+</ul>
+
+<p><a href="index.html">&larr; Back to home</a></p>
+
+<div id="footer">
+<div id="footer-text">
+Page generated by <a href="http://jemdoc.jaboc.net/">jemdoc</a>.
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>
