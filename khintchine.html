@@ -42,8 +42,7 @@ Joint work with <b>Xuan Fang</b>. Paper: <a href="https://arxiv.org/abs/2608.279
 what happens as we move away from Szarek&rsquo;s extremizer? For $n\ge6$, the minimizing
 vectors switch from a four-coordinate family to a six-coordinate family at a distance that
 does not depend on $n$. Just past that point, the minimum rises like a square root.
-We also improve the slope in the linear Khintchine inequality and the lower bound on the
-Fourier weight of linear threshold functions on levels $0$ and $1$.</p>
+We also study how large a slope the linear Khintchine inequality can have.</p>
 
 <h2>1. A sharp inequality and its extremizer</h2>
 
@@ -79,8 +78,7 @@ $\mathbf{W}^{\le1}[f]\ge2/\pi$, which is asymptotically attained by majority.</p
 
 <p>Why study stability? The classical argument gives its weakest guarantee when the
 coefficient vector is close to an extremal pair. De, Diakonikolas and Servedio used a linear
-Khintchine inequality to improve on $1/2$. Our proof of Theorem 4 takes a different route:
-it uses the two largest coefficients directly.</p>
+Khintchine inequality to improve on $1/2$.</p>
 
 <h2>3. The profile: walking away from the extremizer</h2>
 
@@ -168,7 +166,7 @@ switches from four coordinates to six, and the lower bound leaves $3/4$ with a s
 singularity. This transition happens in the distance $\tau$, for a single fixed functional, and
 the certified six-coordinate interval is the same in every dimension $n\ge6$.</p>
 
-<h2>6. A linear Khintchine inequality with slope $1/20$</h2>
+<h2>6. The optimal slope in the linear Khintchine inequality</h2>
 
 <p>How large a slope can we use if we want a single linear lower bound that works at
 every distance and in every dimension?</p>
@@ -187,39 +185,22 @@ four-coordinate vector $(1/2,1/2,1/2,1/2)$ gives an upper bound on the optimal s
   c_{\mathrm{opt}}\;\le\;c_*\;:=\;\frac{3/4-1/\sqrt2}{\sqrt{2-\sqrt2}}
   \;=\;0.0560426911\ldots.
 \]
-Theorem 3 therefore places the optimal universal slope in $[1/20,c_*]$. The earlier explicit
-coefficient $8\cdot10^{-5}$ is improved to $1/20$.</p>
+Our four-coordinate profile already gives the slope $c_*$ for $\tau\le d_{\max}(4)$.
+In Conjecture 2 we proposed that it works at every distance.</p>
 
 <div class="callout">
-<p><b>Conjecture 2.</b> For every unit vector $\omega$,
-$K_n(\omega)\ge1/\sqrt2+c_*\,\tau(\omega)$.</p>
-</div>
-
-<p>The sharp four-coordinate profile proves this conjectured slope for $\tau\le d_{\max}(4)$.
-The remaining regime is open.</p>
-
-<h2>7. An improved bound for linear threshold functions</h2>
-
-<div class="callout">
-<p><b>Theorem 4.</b> Every Boolean linear threshold function $f$ satisfies
+<p><b>Sharp slope (Xinyuan Xie).</b> After our first preprint, Xinyuan Xie improved
+the bound to the optimal slope $c_*$, proving Conjecture 2. For every $n\ge2$ and every
+unit vector $\omega$,
 \[
-  \mathbf{W}^{\le1}[f]\;\ge\;\Bigl(\frac{7423}{10000}\Bigr)^2
-  \;=\;0.55100929\;>\;0.55.
-\]</p>
+  K_n(\omega)\ge\frac{1}{\sqrt2}+c_*\,\tau(\omega),
+  \qquad c_*=\frac{(2-\sqrt2)^{3/2}}{8}.
+\]
+See Theorem 1 of <a href="https://arxiv.org/abs/2610.07526"><i>Stability of Szarek&rsquo;s
+inequality with best constant</i> (arXiv:2610.07526)</a>.</p>
 </div>
 
-<p>Theorem 4 shares some estimates with Theorem 3, but does not use the $1/20$ slope.
-By adding one variable, we can replace $f$ by a homogeneous threshold function $h$ with
-no ties and the same low-degree Fourier weight. For its unit coefficient vector $\omega$
-in the proper chamber, put $q=\omega_1+\omega_2$.</p>
-
-<p>When $q\le1$, the coefficient estimates give $K_n(\omega)\ge7423/10000$.
-When $1\le q\le4/3$, we have $K_n(\omega)\ge3/4$. In both cases,
-$\mathbf{W}^{\le1}[h]\ge K_n(\omega)^2$ suffices. When $q\ge4/3$, Chebyshev&rsquo;s
-inequality and a conditioned Chow estimate give $\mathbf{W}^{\le1}[h]\ge289/512$
-directly. The conjectured $2/\pi$ bound remains open.</p>
-
-<h2>8. Beyond the first transition</h2>
+<h2>7. Beyond the first transition</h2>
 
 <p>Theorem 2 proves global minimality from $d_0\approx0.765367$ to $d_1\approx0.766321$.
 What happens farther out? We expect a switch between two different ways of grouping
@@ -251,15 +232,19 @@ $u_m$ have its first $m$ coordinates equal to $1/\sqrt m$ and the rest zero. Its
 \[
   d_m=d_{\max}(m)=\sqrt{2-2\sqrt{2/m}}.
 \]
-Appendix B shows that $u_m$ is a strict local minimum on the sphere. When $n\ge m+2$,
-if we require the first $m$ coordinates to stay equal, the best way to move past $d_m$
-is to add a pair of equal coordinates. The minimum under this restriction rises like
-$\sqrt{\tau-d_m}$.</p>
+Appendix B shows that $u_m$ is a strict local minimizer on the sphere.
+<a href="https://arxiv.org/abs/2610.07526">Xie&rsquo;s Theorem 2</a> also gives
+$M_n(d_m)=K_n(u_m)$: on this slice, $\omega_1+\omega_2=2/\sqrt m$, and $u_m$ attains
+his lower bound.</p>
+
+<p>What happens just past $d_m$? When $n\ge m+2$, Appendix B shows that if we require
+the first $m$ coordinates to stay equal, the best way to move past $d_m$ is to add a pair
+of equal coordinates. The minimum under this restriction rises like $\sqrt{\tau-d_m}$.</p>
 
 <div class="callout">
 <p><b>Conjectured higher transitions (Appendix B.4).</b> For even $m\ge6$ and $n\ge m+2$,
-we expect $u_m$ to minimize $K_n$ globally on $\mathcal{C}_n(d_m)$ and the unrestricted
-profile $M_n$ to have a square-root rise just to the right of $d_m$. The first candidates
+we expect the unrestricted profile $M_n$ to have a square-root rise just to the right
+of $d_m$. The first candidates
 are $d_6$ and $d_8$. It remains to rule out lower values from vectors whose first $m$
 coordinates are unequal.</p>
 </div>
